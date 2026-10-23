@@ -1,4 +1,4 @@
-using System.Security.Cryptography.X509Certificates;
+// using System.Security.Cryptography.X509Certificates;
 using UnityEngine;
 
 public class EntityController : MonoBehaviour
@@ -43,4 +43,5 @@ public class EntityController : MonoBehaviour
             lookTime = 0f;
         }
     }
+    
 }

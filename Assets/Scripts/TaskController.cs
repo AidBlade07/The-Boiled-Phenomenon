@@ -14,7 +14,7 @@ public class TaskController : MonoBehaviour
     public GameObject taskText;
     public float taskOffsetY;
 
-    public void TaskUpdate(string taskTag)
+    public bool TaskUpdate(string taskTag)
     {
         for(int i = 0; i < tasks.Length; i++)
         {
@@ -23,8 +23,13 @@ public class TaskController : MonoBehaviour
                 tasks[i].currentCount++;
                 string text = tasks[i].name + " (" + tasks[i].currentCount + "/" + tasks[i].maxCount + ")";
                 transform.GetChild(i).GetComponent<TMP_Text>().text = text;
+                if (tasks[i].currentCount == tasks[i].maxCount)
+                {
+                    return true;
+                }
             }
         }
+        return false;
     }
 
     void Awake()
