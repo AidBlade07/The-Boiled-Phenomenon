@@ -17,6 +17,8 @@ public class PlayerController : MonoBehaviour
     public float speedMultiplier = 1f;
     private LayerMask groundLayer;
     bool camLocked;
+
+    private Vector3 boxCastSize = new Vector3(0.5f, 0.1f, 0.5f);
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -86,7 +88,7 @@ void Update()
 
         if(Input.GetKeyDown(KeyCode.Space))
         {
-            if(Physics.BoxCast(transform.position, new Vector3(0.5f, 0, 0.5f), -Vector3.up, Quaternion.identity, boxCastDistance, groundLayer))
+            if(Physics.BoxCast(transform.position, new Vector3(0.5f, 0.1f, 0.5f), -Vector3.up, Quaternion.identity, boxCastDistance, groundLayer))
             {
                 rb.AddForce(Vector3.up * jumpForce);
             }
@@ -123,6 +125,15 @@ void Update()
         rb.linearVelocity = Vector3.Scale(rb.linearVelocity, new Vector3(0, 1, 0));
 
 
+    }
+
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireCube(transform.position + Vector3.up * boxCastDistance * -1, boxCastSize);
+        
+        Gizmos.color = Color.white;
+        Gizmos.DrawWireCube(transform.position, boxCastSize);
     }
 
     private void LateUpdate()
