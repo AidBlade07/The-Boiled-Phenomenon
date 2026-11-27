@@ -13,10 +13,11 @@ public class PlayerController : MonoBehaviour
     Rigidbody rb;
     private LayerMask layerMask;
     public float pickupDistance;
-    bool hasPickup;
+    private PickupComponent pcHeld = null;
     public float speedMultiplier = 1f;
     private LayerMask groundLayer;
     bool camLocked;
+    public float cameraHeight;
 
     private Vector3 boxCastSize = new Vector3(0.5f, 0.1f, 0.5f);
     void Start()
@@ -32,28 +33,32 @@ public class PlayerController : MonoBehaviour
 
 void HandleRaycasting()
 {
-    RaycastHit hitInfo;
+    if(pcHeld == null)
+    {            
+        RaycastHit hitInfo;
 
-    if(Physics.Raycast(camT.position, camT.forward, out hitInfo, pickupDistance))
-    {
-        PickupComponent pc = hitInfo.collider.gameObject.GetComponent<PickupComponent>();
-
-        if (pc != null)
+        if(Physics.Raycast(camT.position, camT.forward, out hitInfo, pickupDistance))
         {
-            pc.EnableHighlight();
+            PickupComponent pcT = hitInfo.collider.gameObject.GetComponent<PickupComponent>();
+
+            if (pcT != null)
+            {
+                pcT.EnableHighlight();
                 if (Input.GetKeyDown(KeyCode.E))
                 {
-                    if(hasPickup)
-                    {
-                        pc.Drop();
-                        hasPickup = false;
-                    }
-                    else
-                    {
-                        pc.Pickup(camT);
-                        hasPickup = true;
-                    }
+                    
+                    pcT.Pickup(camT);
+                    pcHeld = pcT;
                 }
+            }
+        }
+    }
+    else
+    {
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            pcHeld.Drop();
+            pcHeld = null;
         }
     }
 }
@@ -71,19 +76,15 @@ void Update()
 
         float speedMulti = 1;
 
-        if (hasPickup)
+        if (pcHeld != null)
         {
-            PickupComponent pc = camT.GetComponentInChildren<PickupComponent>();
+            
+            speedMulti = pcHeld.speedMulti;
 
-            if(pc != null)
+            if (Input.GetMouseButtonDown(0))
             {
-            speedMulti = pc.speedMulti;
+                pcHeld.OnActivate();
             }
-            else
-            {
-                hasPickup = false;
-            }
-
         }
 
         if(Input.GetKeyDown(KeyCode.Space))
@@ -110,7 +111,7 @@ void Update()
         rb.AddForce(movement * speed * Time.deltaTime * speedMulti);
 
         if(camLocked)
-        camT.position = transform.position;
+        camT.position = new Vector3(transform.position.x, transform.position.y + cameraHeight, transform.position.z);
 
         Vector3 rotation = new Vector3(-mouseY * mouseSens, mouseX * mouseSens, 0);
 

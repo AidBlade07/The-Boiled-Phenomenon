@@ -369,6 +369,7 @@ MonoBehaviour:
   boxCastDistance: 1.2
   pickupDistance: 4
   speedMultiplier: 1
+  cameraHeight: 1
 --- !u!136 &279081627
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -7582,7 +7583,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovingEntityController
   currentState: 3
-  targetT: {fileID: 0}
+  targetT: {fileID: 279081625}
   eMovementSpeed: 50.5
 --- !u!136 &1914156887
 CapsuleCollider:
@@ -7717,9 +7718,9 @@ GameObject:
   - component: {fileID: 6636426040223337181}
   - component: {fileID: 5358028240417417385}
   - component: {fileID: 7192385365671192115}
-  - component: {fileID: 7192385365671192118}
   - component: {fileID: 7192385365671192117}
   - component: {fileID: 7192385365671192116}
+  - component: {fileID: 7192385365671192119}
   m_Layer: 0
   m_Name: flashlight
   m_TagString: Untagged
@@ -7933,7 +7934,7 @@ CapsuleCollider:
   m_Height: 0.05123399
   m_Direction: 2
   m_Center: {x: -0.000093153954, y: 0.0000000016402657, z: -0.0034986194}
---- !u!114 &7192385365671192118
+--- !u!114 &7192385365671192119
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -7942,9 +7943,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 3646451432026414828}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a087e96c88a75742aef10a612770002, type: 3}
+  m_Script: {fileID: 11500000, guid: fb2828fc54c3d804ca55dc39441f74cf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickupComponent
+  m_EditorClassIdentifier: Assembly-CSharp::FlashlightController
   speedMulti: 1
   faceForward: 1
 --- !u!1660057539 &9223372036854775807

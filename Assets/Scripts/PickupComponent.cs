@@ -79,4 +79,9 @@ public class PickupComponent : MonoBehaviour
         rb.isKinematic = false;
         collider.isTrigger = false;
     }
+
+    public virtual void OnActivate()
+    {
+        
+    }
 }
