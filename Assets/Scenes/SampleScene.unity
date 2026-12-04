@@ -1935,6 +1935,7 @@ GameObject:
   - component: {fileID: 1582308708}
   - component: {fileID: 1582308707}
   - component: {fileID: 1582308711}
+  - component: {fileID: 1582308712}
   m_Layer: 0
   m_Name: Entity
   m_TagString: Untagged
@@ -2050,6 +2051,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EntityController
   timeLimit: 0.5
+--- !u!114 &1582308712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1582308706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c120789669eae87478775c6cfb49f683, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SightCheck
+  isLooking: 0
 --- !u!1 &1665992026
 GameObject:
   m_ObjectHideFlags: 0
@@ -7468,6 +7482,7 @@ GameObject:
   - component: {fileID: 1914156888}
   - component: {fileID: 1914156887}
   - component: {fileID: 1914156886}
+  - component: {fileID: 1914156889}
   m_Layer: 0
   m_Name: Capsule
   m_TagString: Untagged
@@ -7582,9 +7597,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6fe3f0333f59f948b000788c8f6600f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovingEntityController
-  currentState: 3
+  currentState: 2
   targetT: {fileID: 279081625}
-  eMovementSpeed: 50.5
+  enemDistance: 0
+  eMovementSpeed: 3
 --- !u!136 &1914156887
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -7635,6 +7651,19 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!114 &1914156889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1914156881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c120789669eae87478775c6cfb49f683, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SightCheck
+  isLooking: 0
 --- !u!33 &261218764311339883
 MeshFilter:
   m_ObjectHideFlags: 0

@@ -16,6 +16,9 @@ public class MovingEntityController : MonoBehaviour
     [SerializeField]
     private Transform targetT;
 
+    public float enemDistance;
+    private SightCheck sightCheck;
+
 
     [SerializeField, Tooltip("how many units the entity moves per second"), Range(1, 100)]
     private float eMovementSpeed;
@@ -23,7 +26,7 @@ public class MovingEntityController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        sightCheck = GetComponent<SightCheck>();
     }
 
     void ChasePlayer()
@@ -42,8 +45,25 @@ public class MovingEntityController : MonoBehaviour
 
     private void ChooseState()
     {
-        float distance = (targetT.position - transform.position).magnitude;
-
+        Vector3 diff = targetT.position - transform.position;
+        float distance = diff.magnitude;
+        if(distance <= enemDistance)
+        {
+            currentState = EntityState.Chasing;
+            RaycastHit hit;
+            if(Physics.Raycast(transform.position, diff, out hit, enemDistance))
+            {
+                if(hit.collider.gameObject.tag != "Player")
+                {
+                    currentState = EntityState.Roaming;
+                }
+            }
+            
+            if(sightCheck.isLooking)
+            {
+                currentState = EntityState.Fleeing;
+            }
+        }
         // if the player is close the entity either chases or flees, flees if you look at them.
         // if the player isnt close the entity goes back and forth between roaming and idling on a timer.
     }
