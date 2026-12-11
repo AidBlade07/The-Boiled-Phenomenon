@@ -9,6 +9,11 @@ public class SightCheck : MonoBehaviour
         
     }
 
+    void StopLooking()
+    {
+        isLooking = false;
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -20,15 +25,9 @@ public class SightCheck : MonoBehaviour
             if(hitInfo.collider.gameObject.name == gameObject.name)
             {                
                 isLooking = true;
+                CancelInvoke("StopLooking");
+                Invoke("StopLooking", 0.1f);
             }
-            else
-            {
-                isLooking = false;
-            }
-        }
-        else
-        {
-            isLooking = false;
-        }
+        }    
     }
 }

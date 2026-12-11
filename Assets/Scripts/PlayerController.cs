@@ -121,8 +121,7 @@ void Update()
 
         camT.eulerAngles = Vector3.Scale(camT.eulerAngles, new Vector3(1, 1, 0));
 
-        transform.eulerAngles = Vector3.Scale(transform.eulerAngles, new Vector3(0, 1, 0));
-
+        StayUpright.MakeUpright(transform);
         rb.linearVelocity = Vector3.Scale(rb.linearVelocity, new Vector3(0, 1, 0));
 
 

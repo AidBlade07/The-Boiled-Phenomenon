@@ -32,11 +32,12 @@ public class MovingEntityController : MonoBehaviour
     void ChasePlayer()
     {
         transform.LookAt(targetT);
+        StayUpright.MakeUpright(transform);
+        transform.Rotate(0, 180, 0);        
         transform.Translate(transform.forward * Time.deltaTime * eMovementSpeed);
     }
     void RunAway()
     {
-        
     }
     void RoamMap()
     {
@@ -71,6 +72,10 @@ public class MovingEntityController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (sightCheck.isLooking)
+        {
+            currentState = EntityState.Fleeing;
+        }
         ChooseState();
 
         switch (currentState)
